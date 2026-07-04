@@ -46,8 +46,8 @@ public class TransacaoService {
 
     public EstatisticaDTO getEstatisticas() {
         DoubleSummaryStatistics summaryStatistics = queue.stream()
-//                .filter(t -> t.getDataHora()
-//                        .isAfter(OffsetDateTime.now().minusSeconds(60)))
+                .filter(t -> t.getDataHora()
+                        .isAfter(OffsetDateTime.now().minusSeconds(60)))
                 .mapToDouble(Transacao::getValor)
                 .summaryStatistics();
 
